@@ -190,12 +190,15 @@ function setting(string $key, string $fallback = ''): string
 function upsert_setting(string $key, string $value, string $group = 'general'): void
 {
     $pdo = get_pdo();
-    $stmt = $pdo->prepare(
-        'INSERT INTO hotel_settings (setting_key, setting_value, setting_group)
-         VALUES (:k, :v, :g)
-         ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)'
-    );
-    $stmt->execute([':k' => $key, ':v' => $value, ':g' => $group]);
+    $chk = $pdo->prepare('SELECT setting_key FROM hotel_settings WHERE setting_key = :k LIMIT 1');
+    $chk->execute([':k' => $key]);
+    if ($chk->fetch()) {
+        $stmt = $pdo->prepare('UPDATE hotel_settings SET setting_value = :v WHERE setting_key = :k');
+        $stmt->execute([':k' => $key, ':v' => $value]);
+    } else {
+        $stmt = $pdo->prepare('INSERT INTO hotel_settings (setting_key, setting_value, setting_group) VALUES (:k, :v, :g)');
+        $stmt->execute([':k' => $key, ':v' => $value, ':g' => $group]);
+    }
 }
 
 /**

@@ -37,8 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['admin_role'] = $admin['role'];
                 unset($_SESSION['login_attempts'], $_SESSION['login_locked_until']);
 
-                $pdo->prepare('UPDATE admins SET last_login_at = NOW() WHERE id = :id')
-                    ->execute([':id' => $admin['id']]);
+                $pdo->prepare('UPDATE admins SET last_login_at = :now WHERE id = :id')
+                    ->execute([':now' => date('Y-m-d H:i:s'), ':id' => $admin['id']]);
 
                 header('Location: ' . url('admin/dashboard.php'));
                 exit;

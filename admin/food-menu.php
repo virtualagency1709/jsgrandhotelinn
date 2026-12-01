@@ -21,8 +21,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $catSort = (int) ($_POST['cat_sort'] ?? 0);
         if ($catName !== '') {
             $slug = slugify($catName);
-            $pdo->prepare('INSERT INTO food_categories (slug, name, sort_order, is_active) VALUES (:s, :n, :so, 1) ON DUPLICATE KEY UPDATE name = VALUES(name), sort_order = VALUES(sort_order)')
-                ->execute([':s' => $slug, ':n' => $catName, ':so' => $catSort]);
+            $chk = $pdo->prepare('SELECT id FROM food_categories WHERE slug = :s LIMIT 1');
+            $chk->execute([':s' => $slug]);
+            if ($chk->fetch()) {
+                $pdo->prepare('UPDATE food_categories SET name = :n, sort_order = :so WHERE slug = :s')
+                    ->execute([':s' => $slug, ':n' => $catName, ':so' => $catSort]);
+            } else {
+                $pdo->prepare('INSERT INTO food_categories (slug, name, sort_order, is_active) VALUES (:s, :n, :so, 1)')
+                    ->execute([':s' => $slug, ':n' => $catName, ':so' => $catSort]);
+            }
             set_flash('success', 'Food category saved.');
         }
         header('Location: ' . url('admin/food-menu.php'));

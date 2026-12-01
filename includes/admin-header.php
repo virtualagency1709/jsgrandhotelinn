@@ -98,6 +98,11 @@ $flashes = get_flashes();
     </header>
 
     <main class="p-3 p-lg-4 flex-grow-1">
+        <?php if (defined('IS_VERCEL_DEMO_DB') && IS_VERCEL_DEMO_DB): ?>
+            <div class="alert alert-warning small shadow-sm">
+                <strong>Vercel Temporary Preview Mode:</strong> No external MySQL database is configured yet, so temporary <code>/tmp</code> SQLite storage is active (changes do not persist across serverless restarts). Set <code>JSG_DB_HOST</code>, <code>JSG_DB_PORT</code>, <code>JSG_DB_NAME</code>, <code>JSG_DB_USER</code>, and <code>JSG_DB_PASS</code> in Vercel Environment Variables or host on cPanel/Hostinger for persistent MySQL storage.
+            </div>
+        <?php endif; ?>
         <?php foreach ($flashes as $flash): ?>
             <div class="alert alert-<?= e($flash['type']) ?> alert-dismissible fade show shadow-sm" role="alert">
                 <?= e($flash['message']) ?>

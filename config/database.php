@@ -43,6 +43,7 @@ define('DB_CHARSET', 'utf8mb4');
 // -----------------------------------------------------------------------------
 define('ROOT_PATH', dirname(__DIR__));
 define('UPLOAD_PATH', ROOT_PATH . DIRECTORY_SEPARATOR . 'uploads');
+define('IS_VERCEL', getenv('VERCEL') !== false && getenv('VERCEL') !== '');
 
 $isHttps = (
     (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
@@ -53,22 +54,27 @@ $isHttps = (
 $scheme = $isHttps ? 'https' : 'http';
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
 
-// Calculate relative base path reliably from filesystem vs DOCUMENT_ROOT
-$docRoot = isset($_SERVER['DOCUMENT_ROOT']) ? str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT']) ?: '') : '';
-$appRoot = str_replace('\\', '/', realpath(ROOT_PATH) ?: ROOT_PATH);
-
-$basePath = '';
-if ($docRoot !== '' && strpos($appRoot, $docRoot) === 0) {
-    $basePath = substr($appRoot, strlen($docRoot));
-}
-$basePath = '/' . trim($basePath, '/');
-if ($basePath === '/') {
+if (IS_VERCEL) {
     $basePath = '';
+} else {
+    // Calculate relative base path reliably from filesystem vs DOCUMENT_ROOT
+    $docRoot = isset($_SERVER['DOCUMENT_ROOT']) ? str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT']) ?: '') : '';
+    $appRoot = str_replace('\\', '/', realpath(ROOT_PATH) ?: ROOT_PATH);
+
+    $basePath = '';
+    if ($docRoot !== '' && strpos($appRoot, $docRoot) === 0) {
+        $basePath = substr($appRoot, strlen($docRoot));
+    }
+    $basePath = '/' . trim($basePath, '/');
+    if ($basePath === '/') {
+        $basePath = '';
+    }
 }
 
 define('BASE_PATH', $basePath);
 define('SITE_URL', $scheme . '://' . $host . BASE_PATH);
 define('IS_HTTPS', $isHttps);
+define('IS_VERCEL_DEMO_DB', IS_VERCEL && empty(getenv('JSG_DB_HOST')));
 
 // -----------------------------------------------------------------------------
 // Secure Session Initialization
@@ -108,6 +114,23 @@ function get_pdo(): PDO
         return $pdo;
     }
 
+    $options = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+    ];
+
+    if (IS_VERCEL_DEMO_DB) {
+        try {
+            $pdo = new PDO('sqlite:/tmp/js_grand_inn.sqlite', null, null, $options);
+            require_once __DIR__ . '/vercel-demo-seed.php';
+            init_vercel_sqlite_demo($pdo);
+            return $pdo;
+        } catch (Throwable $e) {
+            error_log('Vercel SQLite Demo Init Failed: ' . $e->getMessage());
+        }
+    }
+
     $dsn = sprintf(
         'mysql:host=%s;port=%s;dbname=%s;charset=%s',
         DB_HOST,
@@ -115,12 +138,6 @@ function get_pdo(): PDO
         DB_NAME,
         DB_CHARSET
     );
-
-    $options = [
-        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES   => false,
-    ];
 
     try {
         $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
