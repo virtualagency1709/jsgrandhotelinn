@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/functions.php';
 $currentPage = 'terms';
 $canonicalPath = 'terms.php';
 $pageTitle = 'Terms & Conditions | ' . setting('hotel_name', 'JS Grand Inn');
-$pageDescription = 'Terms and Conditions for room enquiries, check-in/check-out policies, identification requirements, and dining at JS Grand Inn Delhi NCR.';
+$pageDescription = 'Terms and Conditions for room enquiries, check-in/check-out policies, identification requirements, and dining at Hotel JS Grand Inn, Vrindavan.';
 $breadcrumbs = [
     ['label' => 'Home', 'url' => ''],
     ['label' => 'Terms & Conditions', 'url' => 'terms.php'],

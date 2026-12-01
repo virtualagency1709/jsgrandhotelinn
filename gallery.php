@@ -5,8 +5,8 @@ require_once __DIR__ . '/includes/functions.php';
 
 $currentPage = 'gallery';
 $canonicalPath = 'gallery.php';
-$pageTitle = 'Photo Gallery | ' . setting('hotel_name', 'JS Grand Inn') . ' Delhi NCR';
-$pageDescription = 'Browse photographs of JS Grand Inn in Delhi NCR: guest rooms, clean bathrooms, lobby reception, hotel exterior and in-house dining.';
+$pageTitle = 'Photo Gallery | ' . setting('hotel_name', 'Hotel JS Grand Inn') . ' ' . setting('city_region', 'Vrindavan');
+$pageDescription = 'Browse photographs of Hotel JS Grand Inn in Vrindavan: guest rooms, clean bathrooms, lobby reception, hotel exterior and in-house dining.';
 $breadcrumbs = [
     ['label' => 'Home', 'url' => ''],
     ['label' => 'Photo Gallery', 'url' => 'gallery.php'],

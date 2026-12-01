@@ -5,8 +5,8 @@ require_once __DIR__ . '/includes/functions.php';
 
 $currentPage = 'contact';
 $canonicalPath = 'contact.php';
-$pageTitle = 'Contact Us | Location & Phone | ' . setting('hotel_name', 'JS Grand Inn');
-$pageDescription = 'Contact JS Grand Inn in Delhi NCR. Call our 24/7 front desk, message on WhatsApp, view Google Maps directions or send an enquiry online.';
+$pageTitle = 'Contact Us | Location & Phone | ' . setting('hotel_name', 'Hotel JS Grand Inn');
+$pageDescription = 'Contact Hotel JS Grand Inn at S-2/89, Rukmani Vihar, Near Gol Chowk, Vrindavan - 281121. Call +91 84343 43410 or +91 92586 50665, or message on WhatsApp.';
 $breadcrumbs = [
     ['label' => 'Home', 'url' => ''],
     ['label' => 'Contact Us', 'url' => 'contact.php'],
@@ -30,7 +30,7 @@ require __DIR__ . '/includes/header.php';
             </ol>
         </nav>
         <h1 class="display-5 fw-bold mb-2">Contact JS Grand Inn</h1>
-        <p class="text-beige mb-0">Our 24/7 front desk team in Delhi NCR is ready to help with stays, group enquiries, and directions.</p>
+        <p class="text-beige mb-0">Our 24/7 front desk team in <?= e(setting('city_region', 'Vrindavan')) ?> is ready to help with stays, group enquiries, and directions.</p>
     </div>
 </section>
 

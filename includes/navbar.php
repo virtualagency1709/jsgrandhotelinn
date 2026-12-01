@@ -2,10 +2,12 @@
 declare(strict_types=1);
 
 $currentPage = $currentPage ?? '';
-$hotelName = setting('hotel_name', 'JS Grand Inn');
-$phonePrimary = setting('phone_primary', '+91 98000 00000');
+$hotelName = setting('hotel_name', 'Hotel JS Grand Inn');
+$phonePrimary = setting('phone_primary', '+91 84343 43410');
+$phoneSecondary = setting('phone_secondary', '+91 92586 50665');
 $phoneHref = 'tel:' . preg_replace('/[^+\d]/', '', $phonePrimary);
-$emailPrimary = setting('email_primary', 'info@jsgrandinn.example');
+$phoneSecHref = 'tel:' . preg_replace('/[^+\d]/', '', $phoneSecondary);
+$cityRegion = setting('city_region', 'Vrindavan');
 $waBookingUrl = whatsapp_url(build_whatsapp_booking_message());
 
 $navItems = [
@@ -22,14 +24,16 @@ $navItems = [
 <div class="top-bar d-none d-lg-block">
     <div class="container d-flex justify-content-between align-items-center py-2">
         <div class="top-bar-left d-flex align-items-center gap-4">
-            <span><i class="fa-solid fa-location-dot text-gold me-2"></i><?= e(setting('city_region', 'Delhi NCR')) ?></span>
+            <span><i class="fa-solid fa-location-dot text-gold me-2"></i><?= e(setting('hotel_address', 'S-2/89, Rukmani Vihar, Near Gol Chowk, Vrindavan - 281121')) ?></span>
             <a href="<?= e($phoneHref) ?>" class="jsg-track-call"><i class="fa-solid fa-phone text-gold me-2"></i><?= e($phonePrimary) ?></a>
-            <a href="mailto:<?= e($emailPrimary) ?>"><i class="fa-solid fa-envelope text-gold me-2"></i><?= e($emailPrimary) ?></a>
+            <?php if ($phoneSecondary !== ''): ?>
+                <a href="<?= e($phoneSecHref) ?>" class="jsg-track-call"><i class="fa-solid fa-phone-volume text-gold me-2"></i><?= e($phoneSecondary) ?></a>
+            <?php endif; ?>
         </div>
         <div class="top-bar-right d-flex align-items-center gap-3">
-            <span class="small text-beige"><i class="fa-regular fa-clock text-gold me-1"></i>24/7 Front Desk &amp; Guest Support</span>
+            <span class="small text-beige"><i class="fa-regular fa-clock text-gold me-1"></i>24/7 Front Desk</span>
             <a href="<?= e($waBookingUrl) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-gold-outline jsg-track-whatsapp">
-                <i class="fa-brands fa-whatsapp me-1"></i>WhatsApp Enquiry
+                <i class="fa-brands fa-whatsapp me-1"></i>WhatsApp
             </a>
         </div>
     </div>
@@ -40,10 +44,10 @@ $navItems = [
     <nav class="navbar navbar-expand-lg navbar-dark bg-navy py-2 py-lg-3 shadow-sm">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="<?= e(url('index.php')) ?>">
-                <span class="brand-crest"><i class="fa-solid fa-crown"></i></span>
+                <span class="brand-crest">JS</span>
                 <span class="d-flex flex-column lh-1">
                     <span class="brand-title"><?= e($hotelName) ?></span>
-                    <span class="brand-sub">DELHI NCR</span>
+                    <span class="brand-sub">AC &amp; NON-AC ROOMS &bull; <?= e(strtoupper($cityRegion)) ?></span>
                 </span>
             </a>
 
@@ -62,6 +66,9 @@ $navItems = [
                     <?php endforeach; ?>
                 </ul>
                 <div class="d-flex align-items-center gap-2">
+                    <a href="<?= e($phoneHref) ?>" class="btn btn-gold-outline btn-sm px-3 py-2 d-none d-xl-inline-flex align-items-center jsg-track-call">
+                        <i class="fa-solid fa-phone me-2"></i>Call Desk
+                    </a>
                     <a href="<?= e(url('booking.php')) ?>" class="btn btn-gold px-3 py-2 fw-semibold">
                         <i class="fa-solid fa-calendar-check me-1"></i>Book Your Stay
                     </a>
@@ -74,7 +81,10 @@ $navItems = [
 <!-- Responsive Mobile Offcanvas Menu -->
 <div class="offcanvas offcanvas-end bg-navy text-white" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
     <div class="offcanvas-header border-bottom border-white-10">
-        <h5 class="offcanvas-title font-serif text-gold" id="mobileNavDrawerLabel"><?= e($hotelName) ?></h5>
+        <div class="d-flex align-items-center gap-2">
+            <span class="brand-crest" style="width:36px;height:36px;font-size:0.9rem;">JS</span>
+            <h5 class="offcanvas-title font-serif text-gold mb-0" id="mobileNavDrawerLabel"><?= e($hotelName) ?></h5>
+        </div>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column justify-content-between">
@@ -93,10 +103,15 @@ $navItems = [
             </li>
         </ul>
         <div class="pt-4 border-top border-white-10">
-            <p class="small text-beige mb-2">Direct Enquiry &amp; Front Desk</p>
+            <p class="small text-beige mb-2"><?= e(setting('hotel_address')) ?></p>
             <a href="<?= e($phoneHref) ?>" class="btn btn-outline-light w-100 mb-2 jsg-track-call">
                 <i class="fa-solid fa-phone me-2"></i><?= e($phonePrimary) ?>
             </a>
+            <?php if ($phoneSecondary !== ''): ?>
+                <a href="<?= e($phoneSecHref) ?>" class="btn btn-outline-light w-100 mb-2 jsg-track-call">
+                    <i class="fa-solid fa-phone-volume me-2"></i><?= e($phoneSecondary) ?>
+                </a>
+            <?php endif; ?>
             <a href="<?= e($waBookingUrl) ?>" target="_blank" rel="noopener" class="btn btn-success w-100 jsg-track-whatsapp">
                 <i class="fa-brands fa-whatsapp me-2"></i>Chat on WhatsApp
             </a>

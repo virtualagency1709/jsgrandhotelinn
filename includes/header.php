@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/functions.php';
 
-$pageTitle = $pageTitle ?? (setting('hotel_name', 'JS Grand Inn') . ' | Luxury Comfort Stay in Delhi NCR');
-$pageDescription = $pageDescription ?? 'Experience comfortable AC & Non-AC accommodation, delicious dining and warm 24/7 hospitality at JS Grand Inn in Delhi NCR.';
+$pageTitle = $pageTitle ?? (setting('hotel_name', 'Hotel JS Grand Inn') . ' | AC & Non-AC Rooms in Vrindavan');
+$pageDescription = $pageDescription ?? 'Experience comfortable AC & Non-AC accommodation, delicious dining and warm 24/7 hospitality at Hotel JS Grand Inn, S-2/89 Rukmani Vihar, Near Gol Chowk, Vrindavan.';
 $canonicalPath = $canonicalPath ?? '';
 $canonicalUrl = full_url($canonicalPath);
 $ogImage = $ogImage ?? full_url('assets/images/hero-hotel.jpg');
@@ -12,13 +12,13 @@ $ogType = $ogType ?? 'website';
 $breadcrumbs = $breadcrumbs ?? [];
 $currentPage = $currentPage ?? '';
 
-$hotelName = setting('hotel_name', 'JS Grand Inn');
-$phonePrimary = setting('phone_primary', '+91 98000 00000');
+$hotelName = setting('hotel_name', 'Hotel JS Grand Inn');
+$phonePrimary = setting('phone_primary', '+91 84343 43410');
 $phoneHref = 'tel:' . preg_replace('/[^+\d]/', '', $phonePrimary);
 $emailPrimary = setting('email_primary', 'info@jsgrandinn.example');
-$addressLine = setting('hotel_address', 'Delhi NCR, India');
-$cityRegion = setting('city_region', 'Delhi NCR');
-$postalCode = setting('postal_code', '1100XX');
+$addressLine = setting('hotel_address', 'S-2/89, Rukmani Vihar, Near Gol Chowk, Vrindavan - 281121');
+$cityRegion = setting('city_region', 'Vrindavan');
+$postalCode = setting('postal_code', '281121');
 $ga4Id = trim(setting('ga4_measurement_id', ''));
 $gscCode = trim(setting('gsc_verification_code', ''));
 
@@ -38,7 +38,7 @@ $hotelSchema = [
         '@type'           => 'PostalAddress',
         'streetAddress'   => $addressLine,
         'addressLocality' => $cityRegion,
-        'addressRegion'   => 'Delhi NCR',
+        'addressRegion'   => 'Uttar Pradesh',
         'postalCode'      => $postalCode,
         'addressCountry'  => 'IN',
     ],
@@ -112,7 +112,7 @@ if (!empty($breadcrumbs)) {
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
 
     <!-- Custom Minified Theme CSS -->
-    <link href="<?= e(asset_url('assets/css/style.min.css')) ?>?v=1.0.0" rel="stylesheet">
+    <link href="<?= e(asset_url('assets/css/style.min.css')) ?>?v=1.0.2" rel="stylesheet">
 
     <!-- Structured Data (Hotel & Breadcrumbs) -->
     <script type="application/ld+json"><?= json_encode($hotelSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>

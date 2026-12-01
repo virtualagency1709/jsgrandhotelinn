@@ -5,8 +5,8 @@ require_once __DIR__ . '/includes/functions.php';
 
 $currentPage = 'home';
 $canonicalPath = '';
-$pageTitle = setting('hotel_name', 'JS Grand Inn') . ' | Comfortable Luxury Stay & Dining in Delhi NCR';
-$pageDescription = 'Welcome to JS Grand Inn in Delhi NCR. Comfortable AC, Non-AC, Deluxe & Family rooms, geyser hot water, freshly cooked dining and 24/7 front desk support.';
+$pageTitle = setting('hotel_name', 'Hotel JS Grand Inn') . ' | AC & Non-AC Rooms in ' . setting('city_region', 'Vrindavan');
+$pageDescription = 'Welcome to Hotel JS Grand Inn at S-2/89, Rukmani Vihar, Near Gol Chowk, Vrindavan - 281121. Comfortable AC, Non-AC, Deluxe & Family rooms, hot water geyser, dining and 24/7 front desk.';
 
 $featuredRooms = get_active_rooms(true);
 if (empty($featuredRooms)) {
@@ -43,7 +43,7 @@ require __DIR__ . '/includes/header.php';
         <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-7">
                 <span class="hero-kicker mb-3">
-                    <i class="fa-solid fa-star"></i> Delhi NCR Hospitality &bull; Direct Enquiry
+                    <i class="fa-solid fa-star"></i> <?= e(setting('city_region', 'Vrindavan')) ?> Hospitality &bull; Direct Enquiry
                 </span>
                 <h1 class="hero-title mb-3"><?= e($heroHeading) ?></h1>
                 <p class="hero-subtitle mb-4"><?= e($heroSubheading) ?></p>
@@ -165,7 +165,7 @@ require __DIR__ . '/includes/header.php';
         <div class="text-center max-w-2xl mx-auto mb-5">
             <span class="section-eyebrow text-gold">The JS Grand Inn Promise</span>
             <h2 class="section-heading text-white mb-2">Why Guests Choose JS Grand Inn</h2>
-            <p class="text-beige small mb-0">Thoughtful essentials, attentive hospitality, and direct booking support in Delhi NCR.</p>
+            <p class="text-beige small mb-0">Thoughtful essentials, attentive hospitality, and direct booking support in <?= e(setting('city_region', 'Vrindavan')) ?>.</p>
         </div>
         <div class="row g-4">
             <div class="col-md-6 col-lg-3 reveal-up">
@@ -313,7 +313,7 @@ require __DIR__ . '/includes/header.php';
                         <i class="fa-solid fa-shield-heart fs-2 text-gold mb-3"></i>
                         <h5 class="font-serif fw-bold text-navy mb-2">Authentic Guest Feedback Policy</h5>
                         <p class="text-muted small mb-3">
-                            At JS Grand Inn, we publish only genuine, verified guest reviews. Have you recently stayed with us in Delhi NCR? We welcome your honest feedback directly through our front desk.
+                            At Hotel JS Grand Inn, we publish only genuine, verified guest reviews. Have you recently stayed with us in <?= e(setting('city_region', 'Vrindavan')) ?>? We welcome your honest feedback directly through our front desk.
                         </p>
                         <a href="<?= e(url('contact.php')) ?>" class="btn btn-sm btn-navy px-4">Share Your Feedback</a>
                     </div>
@@ -358,7 +358,7 @@ require __DIR__ . '/includes/header.php';
         <div class="row g-4 align-items-stretch">
             <div class="col-lg-6">
                 <div class="luxury-card h-100 d-flex flex-column">
-                    <span class="section-eyebrow">Find Us in Delhi NCR</span>
+                    <span class="section-eyebrow">Find Us in <?= e(setting('city_region', 'Vrindavan')) ?></span>
                     <h2 class="section-heading h3 mb-3">Location &amp; Front Desk Details</h2>
                     <p class="small text-muted mb-3">
                         <i class="fa-solid fa-location-dot text-gold me-2"></i><?= e(setting('hotel_address')) ?>
@@ -367,6 +367,11 @@ require __DIR__ . '/includes/header.php';
                         <a href="<?= e($phoneHref) ?>" class="text-navy fw-semibold text-decoration-none jsg-track-call">
                             <i class="fa-solid fa-phone text-gold me-1"></i><?= e($phonePrimary) ?>
                         </a>
+                        <?php if (setting('phone_secondary', '') !== ''): ?>
+                            <a href="tel:<?= e(preg_replace('/[^+\d]/', '', setting('phone_secondary'))) ?>" class="text-navy fw-semibold text-decoration-none jsg-track-call">
+                                <i class="fa-solid fa-phone-volume text-gold me-1"></i><?= e(setting('phone_secondary')) ?>
+                            </a>
+                        <?php endif; ?>
                         <a href="<?= e(setting('google_maps_link')) ?>" target="_blank" rel="noopener" class="text-navy fw-semibold text-decoration-none">
                             <i class="fa-solid fa-diamond-turn-right text-gold me-1"></i>Open in Google Maps
                         </a>
@@ -395,7 +400,7 @@ require __DIR__ . '/includes/header.php';
 <section class="py-5 bg-navy text-white text-center">
     <div class="container py-2">
         <span class="section-eyebrow text-gold">Direct Reservations &amp; Group Stays</span>
-        <h2 class="section-heading text-white mb-3">Ready to Plan Your Stay in Delhi NCR?</h2>
+        <h2 class="section-heading text-white mb-3">Ready to Plan Your Stay in <?= e(setting('city_region', 'Vrindavan')) ?>?</h2>
         <p class="text-beige mx-auto mb-4" style="max-width: 640px;">
             Connect directly with JS Grand Inn for instant room availability, family bookings, and custom stay enquiries.
         </p>

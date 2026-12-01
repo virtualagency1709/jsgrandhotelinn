@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/functions.php';
 $currentPage = 'restaurant';
 $canonicalPath = 'restaurant.php';
 $pageTitle = 'Restaurant & Food Menu | Order Food Online | ' . setting('hotel_name', 'JS Grand Inn');
-$pageDescription = 'Explore JS Grand Inn Restaurant & Food Menu in Delhi NCR: Breakfast, Lunch, Dinner, Snacks, Beverages, Veg & Non-Veg dishes with instant in-room WhatsApp ordering.';
+$pageDescription = 'Explore Hotel JS Grand Inn Restaurant & Food Menu in Vrindavan: Breakfast, Lunch, Dinner, Snacks, Beverages, Veg & Non-Veg dishes with instant in-room WhatsApp ordering.';
 $breadcrumbs = [
     ['label' => 'Home', 'url' => ''],
     ['label' => 'Restaurant & Food Menu', 'url' => 'restaurant.php'],

@@ -5,8 +5,8 @@ require_once __DIR__ . '/includes/functions.php';
 
 $currentPage = 'facilities';
 $canonicalPath = 'facilities.php';
-$pageTitle = 'Hotel Facilities & Guest Services | ' . setting('hotel_name', 'JS Grand Inn') . ' Delhi NCR';
-$pageDescription = 'Explore confirmed guest facilities at JS Grand Inn in Delhi NCR: 24/7 guest support, AC & Non-AC rooms, hot water geyser, free drinking water, room service, cleaning, and dining.';
+$pageTitle = 'Hotel Facilities & Guest Services | ' . setting('hotel_name', 'Hotel JS Grand Inn') . ' ' . setting('city_region', 'Vrindavan');
+$pageDescription = 'Explore confirmed guest facilities at Hotel JS Grand Inn in Vrindavan: 24/7 guest support, AC & Non-AC rooms, hot water geyser, free drinking water, room service, cleaning, and dining.';
 $breadcrumbs = [
     ['label' => 'Home', 'url' => ''],
     ['label' => 'Hotel Facilities', 'url' => 'facilities.php'],
@@ -26,7 +26,7 @@ require __DIR__ . '/includes/header.php';
             </ol>
         </nav>
         <h1 class="display-5 fw-bold mb-2">Hotel Facilities &amp; Guest Services</h1>
-        <p class="text-beige mb-0">Essential, reliable comforts crafted for a peaceful stay in Delhi NCR.</p>
+        <p class="text-beige mb-0">Essential, reliable comforts crafted for a peaceful stay in <?= e(setting('city_region', 'Vrindavan')) ?>.</p>
     </div>
 </section>
 

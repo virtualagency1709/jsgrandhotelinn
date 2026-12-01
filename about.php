@@ -5,8 +5,8 @@ require_once __DIR__ . '/includes/functions.php';
 
 $currentPage = 'about';
 $canonicalPath = 'about.php';
-$pageTitle = 'About Us | ' . setting('hotel_name', 'JS Grand Inn') . ' Delhi NCR';
-$pageDescription = 'Learn about JS Grand Inn in Delhi NCR — committed to clean accommodation, attentive 24/7 guest support, hygienic bathrooms, and warm Indian hospitality.';
+$pageTitle = 'About Us | ' . setting('hotel_name', 'Hotel JS Grand Inn') . ' ' . setting('city_region', 'Vrindavan');
+$pageDescription = 'Learn about Hotel JS Grand Inn at S-2/89, Rukmani Vihar, Near Gol Chowk, Vrindavan — clean AC & Non-AC accommodation, 24/7 guest support, and warm hospitality.';
 $breadcrumbs = [
     ['label' => 'Home', 'url' => ''],
     ['label' => 'About Us', 'url' => 'about.php'],
@@ -24,7 +24,7 @@ require __DIR__ . '/includes/header.php';
             </ol>
         </nav>
         <h1 class="display-5 fw-bold mb-2">About JS Grand Inn</h1>
-        <p class="text-beige mb-0">Where thoughtful comfort, cleanliness, and genuine hospitality meet in Delhi NCR.</p>
+        <p class="text-beige mb-0">Where thoughtful comfort, cleanliness, and genuine hospitality meet in <?= e(setting('city_region', 'Vrindavan')) ?>.</p>
     </div>
 </section>
 
@@ -96,7 +96,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="py-5 bg-navy text-white text-center">
     <div class="container">
-        <h2 class="section-heading text-white mb-3">Plan Your Comfortable Stay in Delhi NCR</h2>
+        <h2 class="section-heading text-white mb-3">Plan Your Comfortable Stay in <?= e(setting('city_region', 'Vrindavan')) ?></h2>
         <p class="text-beige mb-4">Explore our room categories or speak directly with our reception desk.</p>
         <div class="d-flex flex-wrap justify-content-center gap-3">
             <a href="<?= e(url('rooms.php')) ?>" class="btn btn-gold px-4 py-2 fw-semibold">Explore Our Rooms</a>

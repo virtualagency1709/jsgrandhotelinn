@@ -122,7 +122,7 @@ function get_pdo(): PDO
 
     if (IS_VERCEL_DEMO_DB) {
         try {
-            $pdo = new PDO('sqlite:/tmp/js_grand_inn.sqlite', null, null, $options);
+            $pdo = new PDO('sqlite:/tmp/js_grand_inn_v2.sqlite', null, null, $options);
             require_once __DIR__ . '/vercel-demo-seed.php';
             init_vercel_sqlite_demo($pdo);
             return $pdo;

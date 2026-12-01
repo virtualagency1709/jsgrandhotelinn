@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/functions.php';
 $currentPage = 'booking';
 $canonicalPath = 'booking.php';
 $pageTitle = 'Booking Enquiry | Reserve Your Room | ' . setting('hotel_name', 'JS Grand Inn');
-$pageDescription = 'Submit a room booking enquiry at JS Grand Inn in Delhi NCR. Choose AC Rooms, Non-AC Rooms, Deluxe Rooms or Family Rooms and connect via WhatsApp or phone.';
+$pageDescription = 'Submit a room booking enquiry at Hotel JS Grand Inn, Rukmani Vihar, Vrindavan. Choose AC Rooms, Non-AC Rooms, Deluxe Rooms or Family Rooms and connect via WhatsApp or phone.';
 $breadcrumbs = [
     ['label' => 'Home', 'url' => ''],
     ['label' => 'Booking Enquiry', 'url' => 'booking.php'],
@@ -60,7 +60,7 @@ require __DIR__ . '/includes/header.php';
                     <span class="section-eyebrow text-gold">Instant Confirmation Support</span>
                     <h3 class="h4 font-serif text-gold mb-3">Prefer Calling or WhatsApp?</h3>
                     <p class="small text-white-75 lh-lg mb-4">
-                        For same-day check-ins, group bookings, or quick rate checks in Delhi NCR, reach our 24/7 front desk directly.
+                        For same-day check-ins, group bookings, or quick rate checks in <?= e(setting('city_region', 'Vrindavan')) ?>, reach our 24/7 front desk directly.
                     </p>
                     <div class="d-grid gap-3">
                         <a href="<?= e(whatsapp_url(build_whatsapp_booking_message(['room_type' => $requestedCategory]))) ?>" target="_blank" rel="noopener" class="btn btn-success py-2 fw-semibold jsg-track-whatsapp">

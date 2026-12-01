@@ -5,8 +5,8 @@ require_once __DIR__ . '/includes/functions.php';
 
 $currentPage = 'rooms';
 $canonicalPath = 'rooms.php';
-$pageTitle = 'Our Rooms | AC, Non-AC, Deluxe & Family Rooms | ' . setting('hotel_name', 'JS Grand Inn');
-$pageDescription = 'Browse AC Rooms, Non-AC Rooms, Deluxe Rooms and Family Rooms at JS Grand Inn in Delhi NCR. View tariffs, bed configurations, amenities and enquire directly.';
+$pageTitle = 'Our Rooms | AC, Non-AC, Deluxe & Family Rooms | ' . setting('hotel_name', 'Hotel JS Grand Inn');
+$pageDescription = 'Browse AC Rooms, Non-AC Rooms, Deluxe Rooms and Family Rooms at Hotel JS Grand Inn, Rukmani Vihar, Vrindavan. View tariffs, bed configurations, and enquire directly.';
 $breadcrumbs = [
     ['label' => 'Home', 'url' => ''],
     ['label' => 'Our Rooms', 'url' => 'rooms.php'],
@@ -33,7 +33,7 @@ require __DIR__ . '/includes/header.php';
             </ol>
         </nav>
         <h1 class="display-5 fw-bold mb-2">Our Rooms &amp; Accommodation</h1>
-        <p class="text-beige mb-0">Thoughtfully appointed AC Rooms, Non-AC Rooms, Deluxe Rooms &amp; Family Rooms in Delhi NCR.</p>
+        <p class="text-beige mb-0">Thoughtfully appointed AC Rooms, Non-AC Rooms, Deluxe Rooms &amp; Family Rooms in <?= e(setting('city_region', 'Vrindavan')) ?>.</p>
     </div>
 </section>
 

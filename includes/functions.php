@@ -85,7 +85,7 @@ function whatsapp_digits(?string $raw): string
     if (strlen($digits) === 10) {
         $digits = '91' . $digits;
     }
-    return $digits !== '' ? $digits : '919800000000';
+    return $digits !== '' ? $digits : '918434343410';
 }
 
 /**
@@ -133,25 +133,25 @@ function get_settings(bool $refresh = false): array
     }
 
     $defaults = [
-        'hotel_name'            => 'JS Grand Inn',
+        'hotel_name'            => 'Hotel JS Grand Inn',
         'hotel_tagline'         => 'Your Comfort, Our Priority',
         'hero_heading'          => 'Welcome to JS Grand Inn – Your Comfort, Our Priority',
-        'hero_subheading'       => 'Experience comfortable accommodation, delicious dining and exceptional hospitality in Delhi NCR.',
-        'intro_title'           => 'Warm Hospitality & Thoughtful Comfort in Delhi NCR',
-        'intro_description'     => 'JS Grand Inn offers clean, comfortable rooms, attentive 24/7 front desk support, hygienic bathrooms with geyser hot water, and freshly prepared in-house meals in Delhi NCR.',
-        'phone_primary'         => '+91 98000 00000',
-        'phone_secondary'       => '+91 11-4000-0000',
-        'whatsapp_number'       => '919800000000',
+        'hero_subheading'       => 'Experience comfortable AC & Non-AC accommodation, delicious dining and exceptional hospitality near Gol Chowk, Rukmani Vihar, Vrindavan.',
+        'intro_title'           => 'Warm Hospitality & Peaceful Comfort in Vrindavan',
+        'intro_description'     => 'Located at S-2/89, Rukmani Vihar, Near Gol Chowk, Vrindavan (281121), Hotel JS Grand Inn welcomes pilgrims, families, and travellers with spotless AC & Non-AC rooms, hygienic bathrooms with geyser hot water, 24/7 front desk support, and freshly prepared in-house meals.',
+        'phone_primary'         => '+91 84343 43410',
+        'phone_secondary'       => '+91 92586 50665',
+        'whatsapp_number'       => '918434343410',
         'email_primary'         => 'info@jsgrandinn.example',
         'admin_notify_email'    => 'reservations@jsgrandinn.example',
-        'hotel_address'         => '[Plot / Street Address, Sector / Locality], Delhi NCR, India',
-        'city_region'           => 'Delhi NCR',
-        'postal_code'           => '1100XX',
+        'hotel_address'         => 'S-2/89, Rukmani Vihar, Near Gol Chowk, Vrindavan - 281121',
+        'city_region'           => 'Vrindavan',
+        'postal_code'           => '281121',
         'check_in_time'         => '12:00 PM',
         'check_out_time'        => '11:00 AM',
         'price_currency_symbol' => '₹',
-        'google_maps_embed'     => 'https://www.google.com/maps?q=Delhi+NCR+India&output=embed',
-        'google_maps_link'      => 'https://maps.google.com/?q=Delhi+NCR+India',
+        'google_maps_embed'     => 'https://www.google.com/maps?q=Rukmani+Vihar+Gol+Chowk+Vrindavan+281121&output=embed',
+        'google_maps_link'      => 'https://maps.google.com/?q=S-2/89+Rukmani+Vihar+Near+Gol+Chowk+Vrindavan+281121',
         'facebook_url'          => '',
         'instagram_url'         => '',
         'twitter_url'           => '',

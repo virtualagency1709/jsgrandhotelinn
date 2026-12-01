@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/functions.php';
 $currentPage = 'privacy';
 $canonicalPath = 'privacy-policy.php';
 $pageTitle = 'Privacy Policy | ' . setting('hotel_name', 'JS Grand Inn');
-$pageDescription = 'Privacy Policy of JS Grand Inn, Delhi NCR explaining how guest enquiry, contact, and food order information is handled.';
+$pageDescription = 'Privacy Policy of Hotel JS Grand Inn, Vrindavan explaining how guest enquiry, contact, and food order information is handled.';
 $breadcrumbs = [
     ['label' => 'Home', 'url' => ''],
     ['label' => 'Privacy Policy', 'url' => 'privacy-policy.php'],
