@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Masala Chai &amp; Refreshing Beverages">
+  <rect width="800" height="600" fill="#f5ede0"/>
+  <ellipse cx="400" cy="400" rx="165" ry="38" fill="#d9cab4"/>
+  <path d="M295 215 L505 215 L475 375 C470 398 330 398 325 375 Z" fill="#b86b35" stroke="#85451d" stroke-width="4"/>
+  <ellipse cx="400" cy="215" rx="105" ry="24" fill="#d99a5b" stroke="#85451d" stroke-width="3"/>
+  <path d="M355 170 Q345 135 365 110" fill="none" stroke="#c69c46" stroke-width="5" stroke-linecap="round"/>
+  <path d="M405 165 Q395 130 415 105" fill="none" stroke="#c69c46" stroke-width="5" stroke-linecap="round"/>
+  <path d="M445 170 Q435 135 455 110" fill="none" stroke="#c69c46" stroke-width="5" stroke-linecap="round"/>
+  <rect x="200" y="510" width="400" height="44" rx="22" fill="#0f2038" stroke="#d4af5b" stroke-width="2"/>
+  <text x="400" y="537" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#e3c06f" font-weight="bold">MASALA CHAI, COFFEE &amp; COOLERS</text>
+</svg>

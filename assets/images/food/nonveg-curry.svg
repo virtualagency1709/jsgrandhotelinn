@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Indian Non-Veg Curry &amp; Biryani">
+  <rect width="800" height="600" fill="#231915"/>
+  <circle cx="400" cy="275" r="185" fill="#172b47" stroke="#d4af5b" stroke-width="6"/>
+  <circle cx="400" cy="275" r="145" fill="#c95a2b"/>
+  <ellipse cx="365" cy="255" rx="42" ry="26" fill="#9f3414"/>
+  <ellipse cx="435" cy="285" rx="45" ry="28" fill="#a83b17"/>
+  <ellipse cx="395" cy="315" rx="38" ry="22" fill="#8f2c10"/>
+  <circle cx="400" cy="275" r="16" fill="#f5e6cc" opacity="0.7"/>
+  <circle cx="372" cy="270" r="6" fill="#4f944f"/>
+  <circle cx="425" cy="255" r="6" fill="#4f944f"/>
+  <rect x="200" y="510" width="400" height="44" rx="22" fill="#0f2038" stroke="#d4af5b" stroke-width="2"/>
+  <text x="400" y="537" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#e3c06f" font-weight="bold">CHEF SPECIAL • NORTH INDIAN CURRIES</text>
+</svg>

@@ -1,0 +1,14 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+
+# Ignore user-uploaded media (preserve directory structure & .htaccess)
+uploads/rooms/*
+!uploads/rooms/.gitkeep
+uploads/food/*
+!uploads/food/.gitkeep
+uploads/gallery/*
+!uploads/gallery/.gitkeep

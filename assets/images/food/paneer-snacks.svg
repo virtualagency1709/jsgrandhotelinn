@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Tandoori Paneer Tikka &amp; Snacks">
+  <rect width="800" height="600" fill="#1e2229"/>
+  <rect x="170" y="135" width="460" height="270" rx="24" fill="#121822" stroke="#d4af5b" stroke-width="4"/>
+  <rect x="220" y="195" width="66" height="58" rx="10" fill="#d9752b"/>
+  <rect x="315" y="195" width="66" height="58" rx="10" fill="#cf6721"/>
+  <rect x="410" y="195" width="66" height="58" rx="10" fill="#d9752b"/>
+  <circle cx="545" cy="270" r="48" fill="#3a8a4b" stroke="#f5e9d3" stroke-width="3"/>
+  <polygon points="240,350 290,280 340,350" fill="#d69b3a"/>
+  <polygon points="355,350 405,280 455,350" fill="#c98d2f"/>
+  <rect x="200" y="510" width="400" height="44" rx="22" fill="#0f2038" stroke="#d4af5b" stroke-width="2"/>
+  <text x="400" y="537" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#e3c06f" font-weight="bold">TANDOORI STARTERS &amp; HOT SNACKS</text>
+</svg>

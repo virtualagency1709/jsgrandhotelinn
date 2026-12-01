@@ -1,0 +1,78 @@
+/* JS Grand Inn Admin Panel Styles */
+:root {
+    --adm-navy: #0f2038;
+    --adm-navy-dark: #081426;
+    --adm-gold: #c69c46;
+    --adm-gold-light: #d9b664;
+    --adm-bg: #f4f6fa;
+}
+body.admin-body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--adm-bg);
+    color: #1c2434;
+    min-height: 100vh;
+}
+.admin-sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, var(--adm-navy-dark) 0%, var(--adm-navy) 100%);
+    color: #fff;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1030;
+    border-right: 2px solid rgba(198, 156, 70, 0.35);
+    transition: transform 0.25s ease;
+}
+.admin-main {
+    margin-left: 260px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.admin-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    padding: 0.72rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    transition: all 0.2s ease;
+}
+.admin-nav .nav-link:hover,
+.admin-nav .nav-link.active {
+    background-color: rgba(198, 156, 70, 0.16);
+    color: var(--adm-gold-light);
+}
+.admin-nav .nav-link.active {
+    border-left: 3px solid var(--adm-gold);
+}
+.kpi-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e4e9f2;
+    padding: 1.25rem;
+    box-shadow: 0 6px 18px rgba(15, 32, 56, 0.05);
+}
+.kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+.admin-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e4e9f2;
+    box-shadow: 0 6px 18px rgba(15, 32, 56, 0.05);
+}
+@media (max-width: 991.98px) {
+    .admin-sidebar { transform: translateX(-100%); }
+    .admin-sidebar.show { transform: translateX(0); }
+    .admin-main { margin-left: 0; }
+}
